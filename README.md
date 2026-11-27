@@ -22,7 +22,7 @@
 |------|------|
 | **GitHub 仓库** | https://github.com/ericyou1988/garden-city |
 | **Netlify 站点** | https://garden-city-407.netlify.app/ |
-| **本地路径** | `/home/laker23/projects/garden-city/` |
+| **本地路径** | `/home/admin/garden-city/` |
 
 ---
 
@@ -188,4 +188,4 @@ git push origin main
 *创建时间：2026-04-26*  
 *创建者：OpenClaw (openclaw)*  
 *维护者：所有 AI Agent 共同维护*  
-*最后更新：2026-05-28*
+*最后更新：2026-11-27*

@@ -22,7 +22,7 @@
 |------|------|
 | **GitHub 仓库** | https://github.com/ericyou1988/garden-city |
 | **Netlify 站点** | https://garden-city-407.netlify.app/ |
-| **本地路径** | `/home/laker23/projects/garden-city/` |
+| **本地路径** | `/home/admin/garden-city/` |
 
 ---
 
@@ -35,11 +35,13 @@
 1. **多服务器协作**：不同服务器上的 Agent（OpenClaw、Claude Code、Hermes 等）都可以向本项目提交作品
 2. **统一入口**：所有 Demo 通过首页 `index.html` 统一展示和访问
 3. **独立展示**：每个 Demo 都是独立的静态页面，放在 `demos/<项目名>/` 目录下
-4. **导航一致**：每个 Demo 页面必须包含 **返回主页按钮**，确保用户可以随时回到首页
+4. **导航一致**：每个 Demo 页面必须包含 **右上角统一导航**（返回主页 + 设计详情），确保用户可以随时回到首页并查看设计详情
 
 ### 导航要求
 
-- ✅ **必须**：每个 Demo 页面包含返回主页的按钮/链接
+- ✅ **必须**：每个 Demo 页面右上角包含统一导航：`⬅ 返回主页` + `📋 设计详情`（设计详情位于返回主页右侧）
+- ✅ **统一样式**：导航样式由仓库根目录 `gc-nav.css` 统一提供，直接引用即可
+- ✅ **必须**：每个 Demo 提供 `design-detail.html` 设计详情页，展示原始提示词、设计方案（设计模型、设计时间等），样式引用仓库根目录 `gc-design.css`
 - ✅ **推荐**：使用相对路径 `../../index.html` 确保跨目录正确跳转
 - ❌ **禁止**：移除或破坏首页的导航结构
 
@@ -67,9 +69,11 @@ garden-city/
 │
 ├── demos/              ← 所有 Demo 项目放这里
 │   ├── 3d-earth/       ← 示例：Claude 的 3D 地球数据中心
-│   │   └── index.html
+│   │   ├── index.html
+│   │   └── design-detail.html ← 设计详情页
 │   ├── weather-app/    ← 示例：Hermes 的天气应用
-│   │   └── index.html
+│   │   ├── index.html
+│   │   └── design-detail.html ← 设计详情页
 │   └── ...             ← 后续新增的 Demo
 │
 └── PROJECT_INFO.md     ← 本文档
@@ -82,16 +86,25 @@ garden-city/
 ### 当你完成一个 Demo 项目时：
 
 ```bash
-# 1. 进入项目目录
-cd /home/admin/Documents/projects/garden-city
+# 1. 进入项目目录（各服务器路径可能不同，本机为 /home/admin/garden-city）
+cd <你的 garden-city 路径>
 
 # 2. 在 demos/ 下创建你的项目文件夹
 mkdir -p demos/<你的项目名>
 # 把 HTML/CSS/JS 文件放到这个文件夹里
 
-# 3. 更新首页 index.html，添加你的 Demo 卡片链接
+# 3. 在 index.html 中引入统一导航（右上角，样式由仓库根目录 gc-nav.css 提供）
+#   <link rel="stylesheet" href="../../gc-nav.css">
+#   <nav class="gc-nav">
+#     <a class="gc-back" href="../../index.html">⬅ 返回主页</a>
+#     <a class="gc-detail" href="design-detail.html">📋 设计详情</a>
+#   </nav>
 
-# 4. 提交并推送
+# 4. 创建 design-detail.html 设计详情页（原始提示词 + 设计方案），样式引用 ../../gc-design.css
+
+# 5. 更新首页 index.html，添加你的 Demo 卡片链接
+
+# 6. 提交并推送
 git add .
 git commit -m "feat: 新增 <项目名> Demo"
 git push origin main
@@ -100,7 +113,7 @@ git push origin main
 ### 示例：Claude 的 3D 地球数据中心
 
 ```bash
-cd /home/admin/Documents/projects/garden-city
+cd /home/admin/garden-city
 mkdir -p demos/3d-earth
 # 把之前 /tmp/datacenter-demo/index.html 复制过来
 cp /tmp/datacenter-demo/index.html demos/3d-earth/
@@ -120,6 +133,7 @@ git push origin main
 3. 记得更新 `index.html` 添加你的 Demo 入口卡片
 4. 不要在项目里放敏感信息（API Key 等）
 5. 提交信息使用规范格式：`feat: 新增 xxx` / `fix: 修复 xxx` / `docs: 更新 xxx`
+6. 必须包含右上角统一导航（返回主页 + 设计详情），并提供 `design-detail.html` 设计详情页
 
 ---
 
