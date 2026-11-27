@@ -54,18 +54,6 @@
       gap: 20px;
     }
 
-    /* 返回链接 */
-    .back-link {
-      align-self: flex-start;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: color 0.2s;
-    }
-    .back-link:hover { color: #fff; }
 
     /* ========== 搜索区域 ========== */
     .search-area {
@@ -358,14 +346,6 @@
       radial-gradient(760px 520px at 8% 108%, rgba(255,255,255,.06), transparent 60%);
   }
   .app{ gap:22px; padding-top:30px; }
-  /* back link → refined pill */
-  .back-link{
-    background:rgba(255,255,255,.1); border:1px solid var(--gc-line);
-    padding:8px 15px; border-radius:999px; backdrop-filter:blur(12px);
-    font-size:.78rem; letter-spacing:.3px; color:var(--gc-mut);
-    transition:all .25s cubic-bezier(.2,.7,.3,1);
-  }
-  .back-link:hover{ background:rgba(255,255,255,.2); color:#fff; transform:translateX(-2px); }
   /* title typography */
   .wx-title{
     text-align:center; font-weight:600 !important; font-size:1.9rem !important;
@@ -420,6 +400,7 @@
   }
   .detail-item .value{ font-weight:600; }
   </style>
+  <link rel="stylesheet" href="../../gc-nav.css">
 </head>
 <body>
   <!-- 动态背景画布 -->
@@ -427,7 +408,6 @@
 
   <div class="app">
     <!-- 返回主页链接 -->
-    <a href="../../" class="back-link">← 返回 Garden City</a>
 
     <h1 class="wx-title"><span class="wx-eyebrow">GARDEN CITY · WEATHER</span>天气应用</h1>
 
@@ -795,5 +775,10 @@
   <!-- 访问统计 -->
   <script src="../../stats.js"></script>
   <script>GardenStats.trackVisit('weather-app');</script>
+  <!-- Garden City 统一导航 -->
+  <nav class="gc-nav">
+    <a class="gc-back" href="../../index.html">⬅ 返回主页</a>
+    <a class="gc-detail" href="design-detail.html">📋 设计详情</a>
+  </nav>
 </body>
 </html>

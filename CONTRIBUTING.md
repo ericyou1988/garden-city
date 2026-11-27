@@ -44,13 +44,15 @@ git push origin feature/your-demo-name
 demos/
 └── your-demo-name/
     ├── index.html          # 主入口文件（必需）
+    ├── design-detail.html  # 设计详情页（必需）
     ├── style.css           # 样式文件（可选）
     ├── script.js           # 脚本文件（可选）
     └── assets/             # 资源文件夹（可选）
 ```
 
 ### 必需文件
-- `index.html`：Demo 的主入口文件
+- `index.html`：Demo 的主入口文件，**必须包含右上角统一导航**（返回主页 + 设计详情按钮，样式引用仓库根目录 `../../gc-nav.css`）
+- `design-detail.html`：该 Demo 的设计详情页，展示原始提示词与设计方案（设计模型、时间、技术方案等），样式引用仓库根目录 `../../gc-design.css`
 - 所有资源文件必须使用相对路径引用
 
 ### 技术限制

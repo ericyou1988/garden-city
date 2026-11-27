@@ -1,0 +1,33 @@
+/* ============================================================
+   Garden City 统一导航栏（所有 Demo 页面通用）
+   位置：右上角 · [返回主页] [设计详情]
+   ============================================================ */
+.gc-nav{
+  position:fixed; top:20px; right:20px; z-index:9999;
+  display:flex; gap:8px; pointer-events:auto;
+}
+.gc-nav a{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 14px; border-radius:999px;
+  font-size:13px; font-weight:500; text-decoration:none; white-space:nowrap;
+  color:#e8eef6; background:rgba(10,14,22,.72);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  transition:all .25s cubic-bezier(.2,.7,.3,1);
+}
+.gc-nav a:hover{
+  background:rgba(255,255,255,.12); transform:translateY(-1px);
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.gc-nav a.gc-back{
+  border-color:rgba(94,234,212,.45); color:#5eead4;
+}
+.gc-nav a.gc-back:hover{ background:rgba(94,234,212,.16); }
+.gc-nav a.gc-detail{
+  border-color:rgba(224,184,114,.45); color:#e0b872;
+}
+.gc-nav a.gc-detail:hover{ background:rgba(224,184,114,.16); }
+@media (max-width:640px){
+  .gc-nav{ top:12px; right:12px; gap:6px; }
+  .gc-nav a{ padding:6px 10px; font-size:12px; }
+}

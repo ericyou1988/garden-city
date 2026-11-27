@@ -237,7 +237,7 @@ body::after{
   background:rgba(94,234,212,.16) !important; border-color:rgba(94,234,212,.55) !important;
   color:var(--gc-accent) !important;
 }
-#lang-toggle{ top:28px !important; right:28px !important; }
+#lang-toggle{ top:78px !important; right:28px !important; }
 /* legend pill */
 #legend{
   bottom:30px !important; left:28px !important; opacity:1 !important;
@@ -258,6 +258,7 @@ body::after{
 #global-scanlines,#hud-scanlines{ opacity:.4 !important; }
 #grid-overlay{ opacity:.55 !important; }
 </style>
+  <link rel="stylesheet" href="../../gc-nav.css">
 </head>
 <body>
 
@@ -1332,5 +1333,10 @@ window.addEventListener('resize', () => {
 <!-- 访问统计 -->
 <script src="../../stats.js"></script>
 <script>GardenStats.autoTrack();</script>
+  <!-- Garden City 统一导航 -->
+  <nav class="gc-nav">
+    <a class="gc-back" href="../../index.html">⬅ 返回主页</a>
+    <a class="gc-detail" href="design-detail.html">📋 设计详情</a>
+  </nav>
 </body>
 </html>

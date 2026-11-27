@@ -12,9 +12,6 @@
   --header-gradient-start: #1e293b;
   --header-gradient-end: #0f172a;
   --card-shadow: rgba(0,0,0,0.3);
-  --back-btn-bg: rgba(245, 158, 11, 0.15);
-  --back-btn-border: rgba(245, 158, 11, 0.5);
-  --back-btn-hover: rgba(245, 158, 11, 0.3);
 }
 
 /* ========== 基础样式 ========== */
@@ -30,34 +27,6 @@ body {
   color: var(--text-primary);
   min-height: 100vh;
   line-height: 1.6;
-}
-
-/* ========== 返回按钮 ========== */
-.back-btn-container {
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  z-index: 1000;
-}
-
-.back-btn {
-  display: inline-block;
-  padding: 10px 20px;
-  background: var(--back-btn-bg);
-  border: 1px solid var(--back-btn-border);
-  border-radius: 8px;
-  color: var(--accent-primary);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-}
-
-.back-btn:hover {
-  background: var(--back-btn-hover);
-  transform: translateX(-3px);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
 }
 
 /* ========== 头部 ========== */
@@ -528,13 +497,6 @@ body::before{
   background:radial-gradient(ellipse at 50% 40%,#1b2740 0%,#0d1422 62%,#080d16 100%) !important;
   border-radius:14px !important;
 }
-/* back button pill */
-.back-btn{
-  border-radius:999px !important; padding:9px 18px !important; letter-spacing:.5px;
-  background:rgba(217,164,65,.12) !important; border:1px solid rgba(217,164,65,.4) !important;
-  color:#e8c987 !important; backdrop-filter:blur(12px);
-}
-.back-btn:hover{ background:rgba(217,164,65,.22) !important; }
 /* timeline + periods */
 .timeline-control{ background:rgba(22,29,40,.85) !important; border:1px solid var(--border-color); }
 #timelineSlider::-webkit-slider-thumb{

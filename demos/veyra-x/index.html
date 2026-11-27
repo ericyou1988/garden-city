@@ -211,14 +211,6 @@ display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
-/* ---------- garden-city back button ---------- */
-#backBtn{position:fixed;bottom:24px;left:24px;z-index:70;display:flex;align-items:center;gap:8px;
-  padding:11px 20px;border-radius:999px;font-family:'Manrope';font-size:13px;font-weight:500;letter-spacing:.04em;
-  color:var(--ink);text-decoration:none;pointer-events:auto;transition:transform .35s var(--ease),opacity .35s var(--ease)}
-#backBtn:hover{transform:translateY(-2px) scale(1.03)}
-#backBtn .arrow{font-size:15px;transition:transform .35s var(--ease)}
-#backBtn:hover .arrow{transform:translateX(-4px)}
-@media (max-width:860px){#backBtn{bottom:16px;left:16px;padding:9px 16px;font-size:12px}}
 
 /* ---------- responsive ---------- */
 @media (max-width:860px){
@@ -260,6 +252,7 @@ html,body{
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="../../gc-nav.css">
 </head>
 <body>
 
@@ -390,7 +383,6 @@ html,body{
 
 <div id="toast" class="toast glass">Reservation confirmed — the VeyraX team will be in touch.</div>
 
-<a href="../../index.html" id="backBtn" class="glass"><span class="arrow">⬅</span> 返回主页</a>
 
 <script type="module">
 import * as THREE from 'three';
@@ -1206,6 +1198,11 @@ try{ GardenStats.autoTrack(); }catch(e){}
   }, 2600);
 })();
 </script>
+  <!-- Garden City 统一导航 -->
+  <nav class="gc-nav">
+    <a class="gc-back" href="../../index.html">⬅ 返回主页</a>
+    <a class="gc-detail" href="design-detail.html">📋 设计详情</a>
+  </nav>
 </body>
 </html>
 

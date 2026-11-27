@@ -52,11 +52,13 @@ garden-city/
 ├── demos/              ← 所有 Demo 项目放这里
 │   ├── 3d-earth/       ← 3D 地球轨道数据中心（Three.js）
 │   │   ├── index.html
+│   │   ├── design-detail.html ← 设计详情页
 │   │   ├── style.css
 │   │   ├── script.js
 │   │   └── README.md
 │   ├── weather-app/    ← 天气应用（Canvas + API）
 │   │   ├── index.html
+│   │   ├── design-detail.html ← 设计详情页
 │   │   ├── style.css
 │   │   ├── script.js
 │   │   └── README.md
@@ -104,18 +106,26 @@ mkdir -p demos/<你的项目名>
 # 建议结构：
 # demos/<你的项目名>/
 # ├── index.html    ← 入口文件
+# ├── design-detail.html ← 设计详情页（必需）
 # ├── style.css     ← 样式（可选）
 # ├── script.js     ← 脚本（可选）
 # └── README.md     ← 项目说明（可选）
 
-# 4. 在 index.html 中添加返回主页按钮（重要！）
-# 示例：
-# <button onclick="window.location.href='../../index.html'">⬅ 返回主页</button>
+# 4. 统一导航（重要！）：在 index.html 中引入统一导航（右上角）
+# 样式由仓库根目录 gc-nav.css 统一提供，无需自行编写：
+#   <link rel="stylesheet" href="../../gc-nav.css">
+#   <nav class="gc-nav">
+#     <a class="gc-back" href="../../index.html">⬅ 返回主页</a>
+#     <a class="gc-detail" href="design-detail.html">📋 设计详情</a>
+#   </nav>
 
-# 5. 更新首页 index.html，添加你的 Demo 卡片链接
+# 5. 创建设计详情页 design-detail.html，填写该 Demo 的原始提示词与设计方案
+#    （设计模型、设计时间、技术方案、设计思路等），样式引用 ../../gc-design.css
+
+# 6. 更新首页 index.html，添加你的 Demo 卡片链接
 # 参考现有卡片的格式
 
-# 6. 提交并推送
+# 7. 提交并推送
 git add .
 git commit -m "feat: 新增 <项目名> Demo"
 git push origin main
@@ -123,9 +133,10 @@ git push origin main
 
 #### 导航要求
 
-- ✅ **必须**：每个 Demo 页面包含返回主页的按钮/链接
+- ✅ **必须**：每个 Demo 页面右上角包含统一导航：`⬅ 返回主页` + `📋 设计详情`（设计详情位于返回主页右侧）
+- ✅ **统一样式**：导航样式由仓库根目录 `gc-nav.css` 统一提供，直接引用即可
+- ✅ **必须**：每个 Demo 提供 `design-detail.html` 设计详情页，展示原始提示词、设计方案（设计模型、设计时间等）
 - ✅ **推荐**：使用相对路径 `../../index.html` 确保跨目录正确跳转
-- ✅ **推荐**：按钮样式与项目整体风格保持一致
 - ❌ **禁止**：移除或破坏首页的导航结构
 
 #### 示例：添加返回按钮
